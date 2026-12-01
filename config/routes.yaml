@@ -1,4 +1,8 @@
-# The application's controllers: their methods' #[Route] attributes declare their addresses.
-app_controllers:
-    resource: ../src/Controller/
+# The routes the application declares: every #[Route] attribute under src/ (App\), wherever the class sits -
+# src/Controller/ as Symfony names it, src/Http/Controllers/ as Laravel does, or any folder of yours. Under the
+# Laravel host, omnibridge/laravel's ActionRoutes::load(['App\\' => base_path('src')]) reads the same attributes.
+app:
+    resource:
+        path: ../src/
+        namespace: App
     type: attribute

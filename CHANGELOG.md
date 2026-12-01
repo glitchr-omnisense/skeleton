@@ -10,5 +10,7 @@
   created by the post-create-project script with `omnibridge:schema:create`).
 - `App\Controller\MainController::index()`: the home page (`app_index`, `/`) written on `Base\` names only,
   returning a `Base\Screen\Template`; `templates/home.html.twig`, its texts in English and French.
+- The routes read from every `#[Route]` under `src/` (`App\`): a controller works in `src/Controller/`,
+  `src/Http/Controllers/` (Laravel's place) or any folder.
 - Tests (the home page answers, in English and in French), PHPStan at level 6, and a CI that runs
   `create-project` from the checkout, then the lints, the tests, PHPStan and the served home page.
