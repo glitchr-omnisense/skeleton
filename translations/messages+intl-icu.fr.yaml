@@ -1,0 +1,4 @@
+lang: fr
+home:
+    title: Bienvenue
+    lead: Cette application fonctionne sur omnibase. Commencez par src/Action/Home.php et templates/home.html.twig.

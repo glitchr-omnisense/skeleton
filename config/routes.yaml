@@ -1,0 +1,4 @@
+# The application's actions: plain classes whose #[Route] attribute declares their address.
+app_actions:
+    resource: ../src/Action/
+    type: attribute

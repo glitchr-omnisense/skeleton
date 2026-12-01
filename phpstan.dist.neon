@@ -1,0 +1,9 @@
+# PHPStan over the application's PHP (vendor/bin/phpstan analyse). Level 6 is Symfony's recipe's;
+# raise it as the application grows.
+parameters:
+    level: 6
+    paths:
+        - config/
+        - public/
+        - src/
+        - tests/

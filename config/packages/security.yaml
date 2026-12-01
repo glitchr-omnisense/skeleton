@@ -1,0 +1,6 @@
+# The visitors' firewall. omnibase completes it from base.security (its accounts' provider,
+# user checker and sign-in); an application only names it.
+security:
+    firewalls:
+        main:
+            lazy: true

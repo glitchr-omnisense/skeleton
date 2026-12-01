@@ -1,0 +1,16 @@
+framework:
+    secret: '%env(APP_SECRET)%'
+    session: true
+    # The site speaks its default locale and its translation fallbacks (omnibase's Localizer):
+    # a visitor gets the one the address, the LANG cookie or the browser asks for.
+    default_locale: en
+
+translation:
+    default_path: '%kernel.project_dir%/translations'
+    fallbacks: [fr]
+
+when@test:
+    framework:
+        test: true
+        session:
+            storage_factory_id: session.storage.factory.mock_file

@@ -1,0 +1,72 @@
+# The skeleton's CI: what `composer create-project omnisense/skeleton` gives, checked the way a user gets it.
+# In glitchr-studio's PHP 8.4 image (the omni packages' CI image: Composer, PHPStan, omnibase's extensions):
+# the project created from this checkout (a path repository), its dependencies resolved afresh from Packagist
+# and its database created by the post-create-project script; then, in it, the container, YAML and Twig lints,
+# PHPUnit (the home page answers, in English and in French), PHPStan, and the home page served by PHP's
+# built-in server.
+name: ci
+
+on:
+  push:
+    branches: ['1.x']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  project:
+    name: create-project (PHP 8.4)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    container:
+      image: ghcr.io/glitchr-studio/php:8.4
+      credentials:
+        username: ${{ github.actor }}
+        password: ${{ github.token }}
+    env:
+      COMPOSER_AUTH: '{"github-oauth": {"github.com": "${{ github.token }}"}}'
+      APP_DIR: /tmp/my-app
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: /tmp/composer-cache
+          key: composer-skeleton-${{ hashFiles('composer.json') }}
+          restore-keys: composer-skeleton-
+
+      - name: Validate composer.json
+        run: composer validate --no-check-publish --no-check-lock
+
+      - name: composer create-project, from this checkout
+        run: |
+          repository='{"type": "path", "url": "'"$GITHUB_WORKSPACE"'", "options": {"symlink": false, "versions": {"omnisense/skeleton": "1.0.x-dev"}}}'
+          composer create-project omnisense/skeleton "$APP_DIR" 1.0.x-dev --no-progress --prefer-dist --repository="$repository"
+          cd "$APP_DIR" && composer show --direct --format=text
+
+      - name: Lints
+        working-directory: ${{ env.APP_DIR }}
+        run: |
+          php bin/console lint:container
+          php bin/console lint:yaml config translations
+          php bin/console lint:twig templates
+
+      - name: PHPUnit
+        working-directory: ${{ env.APP_DIR }}
+        run: vendor/bin/phpunit
+
+      - name: PHPStan
+        working-directory: ${{ env.APP_DIR }}
+        run: vendor/bin/phpstan analyse --no-progress --memory-limit=1G
+
+      - name: The home page, served
+        working-directory: ${{ env.APP_DIR }}
+        run: |
+          php -S 127.0.0.1:8000 -t public > /tmp/server.log 2>&1 &
+          sleep 2
+          status=$(curl -s -o /tmp/home.html -w '%{http_code}' http://127.0.0.1:8000/)
+          cat /tmp/home.html
+          [ "$status" = 200 ] || { cat /tmp/server.log; echo "::error::The home page answered $status"; exit 1; }

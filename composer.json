@@ -1,0 +1,117 @@
+{
+    "name": "omnisense/skeleton",
+    "type": "project",
+    "description": "A minimal application on omnisense/omnibase: `composer create-project omnisense/skeleton my-app` gives a working, nearly empty application written on Base\\ and App\\, hosted by Symfony through omnibridge/symfony and persisted on Doctrine through omnibridge/doctrine (SQLite by default)",
+    "keywords": [
+        "omnisense",
+        "omnibase",
+        "skeleton"
+    ],
+    "homepage": "https://github.com/glitchr-omnisense/skeleton",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Marco Meyer",
+            "email": "marco.meyer@glitchr.io"
+        }
+    ],
+    "require": {
+        "php": "^8.4",
+        "doctrine/doctrine-bundle": "^3.4",
+        "omnibridge/doctrine": "^4.0",
+        "omnibridge/symfony": "^3.2",
+        "omnisense/omnibase": "^7.2",
+        "symfony/console": "^8.2",
+        "symfony/dotenv": "^8.2",
+        "symfony/flex": "^2.0",
+        "symfony/framework-bundle": "^8.2",
+        "symfony/runtime": "^8.2",
+        "symfony/security-bundle": "^8.2",
+        "symfony/twig-bundle": "^8.2",
+        "symfony/yaml": "^8.2"
+    },
+    "require-dev": {
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^12.0",
+        "symfony/browser-kit": "^8.2",
+        "symfony/css-selector": "^8.2"
+    },
+    "suggest": {
+        "omnibridge/eloquent": "A database on Eloquent's layer instead of Doctrine, behind the same contracts (^2.1)",
+        "omnibridge/laravel": "The same App\\ actions and templates hosted by Laravel instead of Symfony (^2.1)",
+        "omnipack/admin": "The back office under /admin: dashboard, menus, generated CRUDs (^2.1)",
+        "omnipack/agenda": "Events and venues: the agenda page, ICS feeds and imports, calendar links (^2.1)",
+        "omnipack/blog": "Posts and visitors' comments (^2.1)",
+        "omnipack/booking": "Stays booking: listings, calendars, nightly and seasonal prices (^3.0)",
+        "omnipack/broadcast": "A broadcast's site: programme, episodes, performances (^2.1)",
+        "omnipack/classroom": "An open classroom: levels, subjects, sequences, resources (^3.0)",
+        "omnipack/company": "The company's register identity, its deadlines and their reminders (^1.1)",
+        "omnipack/consent": "The cookie and consent panel (^2.2)",
+        "omnipack/consulting": "An independent professional's services and the quote request (^2.1)",
+        "omnipack/docs": "Documentation read from Markdown files, in the back office and in public (^3.1)",
+        "omnipack/drive": "A site's own cloud of folders and files, shared by name (^2.1)",
+        "omnipack/estate": "Property management: buildings, units, leases, tenants, rent calls (^2.1)",
+        "omnipack/faq": "Questions by section, answered in the back office (^2.1)",
+        "omnipack/forge": "Software and its versions, builds, downloads and a publish API (^3.0)",
+        "omnipack/forum": "A discussion forum: categories, topics, posts, moderation (^2.1)",
+        "omnipack/gallery": "Albums of photographs (^2.1)",
+        "omnipack/health": "A health practice on omnipack/office: practitioners and patients (^2.1)",
+        "omnipack/ledger": "Double-entry accounting: books, journals, bank feeds, reconciliation (^2.1)",
+        "omnipack/legal": "The legal professions' sites, one profile each (^2.1)",
+        "omnipack/mailbox": "Private messaging between members (^3.0)",
+        "omnipack/marketplace": "Stores, products, carts, orders and payment gateways (^3.0)",
+        "omnipack/music": "A musician's site: discography, repertoire, player (^3.1)",
+        "omnipack/newsletter": "Subscribers with double opt-in and campaigns (^3.0)",
+        "omnipack/office": "A professional practice: team, hours, appointments, document vault (^3.0)",
+        "omnipack/press": "A press kit: quotes, photographs, biographies (^2.1)",
+        "omnipack/restaurant": "A restaurant: dining room, meal services, table reservations (^3.0)",
+        "omnipack/scholar": "A researcher's site: publications read from the scholarly registers (^2.1)",
+        "omnipack/social": "Social publishing: reels published on each network (^2.1)",
+        "omnipack/video": "A video platform: uploads, transcoding, channels, player (^3.0)"
+    },
+    "config": {
+        "allow-plugins": {
+            "omnibridge/composer": true,
+            "php-http/discovery": true,
+            "symfony/flex": true,
+            "symfony/runtime": true
+        },
+        "optimize-autoloader": true,
+        "sort-packages": true
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "App\\Tests\\": "tests/"
+        }
+    },
+    "conflict": {
+        "symfony/symfony": "*"
+    },
+    "scripts": {
+        "auto-scripts": {
+            "assets:install --symlink --relative %PUBLIC_DIR%": "symfony-cmd"
+        },
+        "post-install-cmd": [
+            "@auto-scripts"
+        ],
+        "post-update-cmd": [
+            "@auto-scripts"
+        ],
+        "post-create-project-cmd": [
+            "@php bin/console omnibridge:schema:create --no-interaction"
+        ]
+    },
+    "extra": {
+        "symfony": {
+            "allow-contrib": false,
+            "require": "8.*"
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
