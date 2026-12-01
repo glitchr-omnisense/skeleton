@@ -1,7 +1,7 @@
 {
     "name": "omnisense/skeleton",
     "type": "project",
-    "description": "A minimal application on omnisense/omnibase: `composer create-project omnisense/skeleton my-app` gives a working, nearly empty application written on Base\\ and App\\, hosted by Symfony through omnibridge/symfony and persisted on Doctrine through omnibridge/doctrine (SQLite by default)",
+    "description": "A minimal application on omnisense/omnibase: `composer create-project omnisense/skeleton my-app` gives a working, nearly empty application written on Base\\ and App\\, hosted by Symfony through omnibridge/symfony, without a database until one is added (omnibridge/doctrine or omnibridge/eloquent)",
     "keywords": [
         "omnisense",
         "omnibase",
@@ -17,8 +17,6 @@
     ],
     "require": {
         "php": "^8.4",
-        "doctrine/doctrine-bundle": "^3.4",
-        "omnibridge/doctrine": "^4.0",
         "omnibridge/symfony": "^3.2",
         "omnisense/omnibase": "^7.2",
         "symfony/console": "^8.2",
@@ -37,6 +35,7 @@
         "symfony/css-selector": "^8.2"
     },
     "suggest": {
+        "omnibridge/doctrine": "A database on Doctrine - SQLite, MariaDB/MySQL, PostgreSQL - with doctrine/doctrine-bundle (^4.0)",
         "omnibridge/eloquent": "A database on Eloquent's layer instead of Doctrine, behind the same contracts (^2.1)",
         "omnibridge/laravel": "The same App\\ actions and templates hosted by Laravel instead of Symfony (^2.1)",
         "omnipack/admin": "The back office under /admin: dashboard, menus, generated CRUDs (^2.1)",
@@ -101,9 +100,6 @@
         ],
         "post-update-cmd": [
             "@auto-scripts"
-        ],
-        "post-create-project-cmd": [
-            "@php bin/console omnibridge:schema:create --no-interaction"
         ]
     },
     "extra": {

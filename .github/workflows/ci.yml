@@ -1,7 +1,7 @@
 # The skeleton's CI: what `composer create-project omnisense/skeleton` gives, checked the way a user gets it.
 # In glitchr-studio's PHP 8.4 image (the omni packages' CI image: Composer, PHPStan, omnibase's extensions):
-# the project created from this checkout (a path repository), its dependencies resolved afresh from Packagist
-# and its database created by the post-create-project script; then, in it, the container, YAML and Twig lints,
+# the project created from this checkout (a path repository), its dependencies resolved afresh from Packagist,
+# no database (no persistence installed); then, in it, the container, YAML and Twig lints, cache:clear,
 # PHPUnit (the home page answers, in English and in French), PHPStan, and the home page served by PHP's
 # built-in server.
 name: ci
@@ -53,6 +53,7 @@ jobs:
           php bin/console lint:container
           php bin/console lint:yaml config translations
           php bin/console lint:twig templates
+          php bin/console cache:clear
 
       - name: PHPUnit
         working-directory: ${{ env.APP_DIR }}

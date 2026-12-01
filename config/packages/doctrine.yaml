@@ -1,5 +1,0 @@
-# omnibase's persistence (omnibridge/doctrine). omnibase adds its own entities' mapping;
-# an application's entities under src/Entity are mapped by adding them here.
-doctrine:
-    dbal:
-        url: '%env(resolve:DATABASE_URL)%'
