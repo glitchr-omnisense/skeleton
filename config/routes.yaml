@@ -1,4 +1,4 @@
-# The application's actions: plain classes whose #[Route] attribute declares their address.
-app_actions:
-    resource: ../src/Action/
+# The application's controllers: their methods' #[Route] attributes declare their addresses.
+app_controllers:
+    resource: ../src/Controller/
     type: attribute

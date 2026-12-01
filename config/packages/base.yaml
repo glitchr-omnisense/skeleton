@@ -1,5 +1,5 @@
 # omnibase's configuration: bin/console config:dump-reference base lists every option.
 base:
     site:
-        # The home page's route (the action src/Action/Home.php).
+        # The home page's route (src/Controller/MainController.php).
         index: app_index

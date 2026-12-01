@@ -1,4 +1,4 @@
 lang: en
 home:
     title: Welcome
-    lead: This application runs on omnibase. Start with src/Action/Home.php and templates/home.html.twig.
+    lead: This application runs on omnibase. Start with src/Controller/MainController.php and templates/home.html.twig.
