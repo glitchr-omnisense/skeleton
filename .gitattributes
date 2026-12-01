@@ -1,0 +1,5 @@
+# Left out of the archive composer create-project downloads: the skeleton's own CI and history
+# are not the new application's.
+/.github export-ignore
+/.gitattributes export-ignore
+/CHANGELOG.md export-ignore
