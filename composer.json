@@ -17,8 +17,8 @@
     ],
     "require": {
         "php": "^8.4",
-        "omnibridge/symfony": "^3.2",
-        "omnisense/omnibase": "^7.2",
+        "omnibridge/symfony": "^3.4",
+        "omnisense/omnibase": "^7.4",
         "symfony/console": "^8.2",
         "symfony/dotenv": "^8.2",
         "symfony/flex": "^2.0",
