@@ -9,7 +9,7 @@
   is required (omnibase serves its pages without one). The README's "Adding a database": omnibridge/doctrine
   (SQLite, MariaDB/MySQL, PostgreSQL, through `DATABASE_URL`) or omnibridge/eloquent, then
   `omnibridge:schema:create`. Needs the omnibase and omnibridge/symfony releases that run without
-  persistence (omnibase's NullUnitOfWork, omnibridge/symfony's cache:clear without an entity manager).
+  persistence (omnibase's Base\Database\Nullable\UnitOfWork, omnibridge/symfony's cache:clear without an entity manager).
 - `App\Controller\MainController::index()`: the home page (`app_index`, `/`) written on `Base\` names only,
   returning a `Base\Screen\Template`; `templates/home.html.twig`, its texts in English and French.
 - The routes read from every `#[Route]` under `src/` (`App\`): a controller works in `src/Controller/`,
