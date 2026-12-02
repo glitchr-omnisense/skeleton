@@ -30,3 +30,6 @@ jobs:
     secrets:
       PACKAGIST_USERNAME: ${{ secrets.PACKAGIST_USERNAME }}
       PACKAGIST_TOKEN: ${{ secrets.PACKAGIST_TOKEN }}
+    with:
+      # No extra.branch-alias, as the ensemble's: the branch 1.x is what Composer already calls 1.x-dev. Tag v1.x.y on 1.x.
+      branch-alias: false

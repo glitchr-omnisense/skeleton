@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.0.1] - 2026-12-02
+
+- The release of 1.0.0: its release workflow checks no branch alias (none declared, as the ensemble's).
+
 ## [1.0.0] - 2026-12-02
 
 ### Added
