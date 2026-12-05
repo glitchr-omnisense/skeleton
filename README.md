@@ -20,7 +20,7 @@ the application runs without one until one is added (below).
 
 | Path | What it is |
 |---|---|
-| `src/Controller/MainController.php` | The home page: a method whose `#[Route]` declares its address and which returns a `Base\Screen\Template`. It names `Base\` classes only, never the framework's: the same controller runs under Symfony (omnibridge/symfony) and Laravel (omnibridge/laravel). |
+| `src/Controller/MainController.php` | The home page: a method whose `#[Route]` declares its address and which returns a `Base\Screen\Template`. It names `Base\` classes only, never the framework's: the same controller runs under Symfony (omnibridge/symfony) and Laravel (omnibridge/laravel). This skeleton boots under Symfony; a Laravel host is added by hand. |
 | `templates/home.html.twig` | Its template. |
 | `translations/` | Its texts, in English (the default) and French. omnibase picks the visitor's language from the address, the `LANG` cookie or the browser. |
 | `config/packages/base.yaml` | omnibase's configuration (`bin/console config:dump-reference base` lists every option). |
